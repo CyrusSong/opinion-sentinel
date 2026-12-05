@@ -1,0 +1,45 @@
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Application state, imports, annotations and generated reports
+*.db
+*.db-*
+*.sqlite*
+*.log
+/docker-logs/
+/annotation/
+/evaluation/
+/artifacts/
+/runs/
+/data/
+/imports/
+
+# Development environments
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+
+# Keep local data and demonstration artifacts out of the source release
+/datasets/
+/examples/
+/results/
+*.csv
+*.jsonl

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opinion-sentinel"
+version = "0.1.0"
+description = "Multi-source public-opinion monitoring and multi-agent risk assessment"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "sqlalchemy[asyncio]>=2.0,<3",
+  "pydantic>=2.9,<3",
+  "pydantic-settings>=2.6,<3",
+  "aiokafka>=0.10,<1",
+  "redis>=5,<7",
+  "langgraph>=1.0,<2",
+  "aiosqlite>=0.20,<1",
+  "asyncpg>=0.29,<1",
+  "httpx>=0.27,<1",
+  "feedparser>=6,<7",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.4",
+  "transformers>=4.46",
+]
+frontend = ["streamlit>=1.40"]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+  "ruff>=0.8,<1",
+]
+
+[project.scripts]
+opinion-outbox = "app.workers.outbox:main"
+opinion-analysis-worker = "app.workers.analysis:main"
+opinion-collect-worker = "app.workers.collect:main"
+opinion-aggregate-worker = "app.workers.aggregate:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
